@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mariuxi Arroyo | Relacionista Pública</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-base: #1A0524;
+            --neon: #E024FF;
+            --gold: #D4AF37;
+            --text-light: #FFFFFF;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg-base); color: var(--text-light); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        
+        h1, h2, h3, h4, .logo, .btn-neon, .btn-gold { font-family: 'Montserrat', sans-serif; }
+
+        .bg-animation {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1;
+            background: radial-gradient(circle at 20% 30%, rgba(224, 36, 255, 0.15) 0%, transparent 40%),
+                        radial-gradient(circle at 80% 70%, rgba(212, 175, 55, 0.1) 0%, transparent 40%);
+            animation: moveGradient 15s ease-in-out infinite alternate;
+        }
+
+        @keyframes moveGradient {
+            0% { transform: scale(1) translate(0, 0); }
+            100% { transform: scale(1.2) translate(50px, 50px); }
+        }
+
+        .glass {
+            background: var(--glass-bg); backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border); border-radius: 30px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .neon-pulse { animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 10px var(--neon), inset 0 0 10px var(--neon); }
+            50% { box-shadow: 0 0 25px var(--neon), inset 0 0 15px var(--neon); }
+            100% { box-shadow: 0 0 10px var(--neon), inset 0 0 10px var(--neon); }
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 4rem 2rem; }
+
+        header { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem; }
+        
+        .logo { font-size: 1rem; font-weight: 800; letter-spacing: 3px; margin-bottom: 2.5rem; color: var(--gold); text-transform: uppercase; }
+        
+        h1 { font-size: clamp(2rem, 5vw, 4.5rem); line-height: 1.1; margin-bottom: 1.5rem; font-weight: 900; background: linear-gradient(to right, #fff, var(--neon)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-transform: uppercase; }
+        .hero-subtitle { font-size: 1.2rem; color: #ccc; margin-bottom: 2rem; max-width: 600px; font-weight: 300; }
+        
+        .hero-video-container { width: 100%; max-width: 800px; aspect-ratio: 16/9; margin: 1rem auto 3rem; border-radius: 40px; overflow: hidden; display: flex; position: relative; }
+        .hero-video-container iframe { width: 100%; height: 100%; border: none; }
+
+        .btn-neon { display: inline-block; padding: 1rem 2.5rem; border-radius: 50px; text-decoration: none; color: #fff; font-weight: 800; font-size: 0.9rem; border: 2px solid var(--neon); text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s ease; cursor: pointer; background: transparent; }
+        .btn-neon:hover { background: var(--neon); text-shadow: 0 0 5px #fff; }
+
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .about-text h2 { font-size: 3rem; margin-bottom: 1rem; color: var(--gold); font-weight: 800; text-transform: uppercase; }
+        .about-text h3 { font-size: 1.5rem; color: var(--neon); margin-bottom: 1.5rem; font-weight: 700; }
+        .about-text p { font-size: 1.1rem; line-height: 1.8; margin-bottom: 1rem; color: #ddd; font-weight: 300; }
+        
+        .about-images { position: relative; height: 500px; }
+        .float-img { position: absolute; border-radius: 30px; object-fit: cover; animation: floatY 6s ease-in-out infinite; background-color: #333; }
+        .img-1 { width: 60%; height: 60%; top: 0; left: 0; z-index: 2; animation-delay: 0s;}
+        .img-2 { width: 50%; height: 50%; bottom: 10%; right: 0; z-index: 1; animation-delay: -2s; }
+        .img-3 { width: 40%; height: 40%; top: 20%; right: 10%; z-index: 3; animation-delay: -4s; }
+        @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+        .services-section { text-align: center; position: relative; }
+        .services-section h2 { font-size: 3rem; margin-bottom: 1rem; font-weight: 800; text-transform: uppercase; }
+        .services-section p.subtitle { color: #ccc; margin-bottom: 3rem; font-weight: 300; }
+        
+        .swiper-services { width: 100%; padding: 20px 40px 60px 40px; }
+        .swiper-button-next, .swiper-button-prev { color: var(--neon); top: 45%; }
+        .swiper-pagination-bullet { background: var(--text-light); opacity: 0.5; }
+        .swiper-pagination-bullet-active { background: var(--neon); opacity: 1; }
+
+        .service-card { padding: 2rem; text-align: left; cursor: pointer; transition: transform 0.3s ease; height: 320px; display: flex; flex-direction: column; justify-content: space-between; }
+        .service-card:hover { transform: translateY(-10px); border-color: var(--neon); }
+        .service-card h3 { font-size: 1.3rem; margin-bottom: 1rem; font-weight: 700; }
+        .service-card .icon { font-size: 2.5rem; color: var(--gold); margin-bottom: 1rem; }
+
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); z-index: 999; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+        .modal-overlay.active { opacity: 1; pointer-events: all; }
+        .modal-content { width: 90%; max-width: 600px; padding: 3rem; position: relative; transform: translateY(50px); transition: transform 0.3s ease; }
+        .modal-overlay.active .modal-content { transform: translateY(0); }
+        .close-modal { position: absolute; top: 20px; right: 20px; background: transparent; border: none; color: var(--text-light); font-size: 2rem; cursor: pointer; font-family: sans-serif; }
+        .modal-price { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--glass-border); font-weight: 600; color: var(--gold); }
+
+        .swiper-portfolio { width: 100%; border-radius: 40px; overflow: hidden; }
+        .swiper-portfolio img { width: 100%; height: 60vh; object-fit: cover; background-color: #333; }
+
+        .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; padding-top: 1rem; }
+        .testimonial-card { padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; }
+        .testimonial-card p { font-weight: 300; font-size: 1.05rem; line-height: 1.6; color: #ddd; margin-bottom: 1rem; }
+        .stars { color: var(--gold); font-size: 1.2rem; margin-bottom: 1rem; letter-spacing: 2px; }
+
+        .cta-section { text-align: center; padding: 5rem 2rem; }
+        .cta-section h2 { font-size: 3rem; text-transform: uppercase; font-weight: 800; }
+        .cta-buttons { display: flex; flex-direction: column; gap: 1.5rem; align-items: center; justify-content: center; margin-top: 3rem; }
+        .btn-gold { background: transparent; border: 2px solid var(--gold); color: #fff; padding: 1rem 2.5rem; border-radius: 50px; text-decoration: none; font-weight: 800; text-transform: uppercase; font-size: 0.9rem; transition: 0.3s; cursor: pointer; letter-spacing: 1px; }
+        .btn-gold:hover { background: var(--gold); color: var(--bg-base); }
+        
+        .policy-note { margin-top: 2rem; font-size: 0.9rem; color: #aaa; font-style: italic; font-weight: 300; }
+
+        .social-link-btn { display: block; width: 100%; margin-bottom: 1rem; }
+        .social-link-btn:last-child { margin-bottom: 0; }
+
+        @media(max-width: 768px) { .about-grid { grid-template-columns: 1fr; } .about-images { height: 350px; margin-top: 2rem; } h1 { font-size: 2.5rem; } .about-text h2, .services-section h2, .cta-section h2 { font-size: 2.2rem; } .swiper-button-next, .swiper-button-prev { display: none; } }
+    </style>
+</head>
+<body>
+
+    <div class="bg-animation"></div>
+
+    <!-- Header & Hero -->
+    <header>
+        <div class="logo" data-aos="fade-down">Mariuxi Arroyo | Relacionista Pública</div>
+        <h1 data-aos="fade-up" data-aos-delay="100">Creando experiencias memorables</h1>
+        <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="200">Relaciones públicas, producción y conducción estratégica con elegancia e impacto.</p>
+        
+        <div class="hero-video-container glass" data-aos="zoom-in" data-aos-delay="300">
+            <!-- Iframe de YouTube Actualizado -->
+            <iframe src="https://www.youtube.com/embed/5xf4qNASnvU?autoplay=1&mute=1&loop=1&playlist=5xf4qNASnvU&controls=0" title="Video de presentación" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+
+        <div class="cta-buttons" style="flex-direction: row; flex-wrap: wrap;" data-aos="fade-up" data-aos-delay="500">
+            <a href="https://wa.me/593968740691" target="_blank" class="btn-neon neon-pulse">📱 Reserva por WhatsApp</a>
+            <button onclick="openSocialModal()" class="btn-gold">👀 Ver mis redes sociales</button>
+        </div>
+    </header>
+
+    <!-- Sobre Mí -->
+    <section class="container about-grid" id="sobre-mi">
+        <div class="about-text" data-aos="fade-right">
+            <h2>Soy Mariuxi Arroyo</h2>
+            <h3>Magíster en comunicación estratégica</h3>
+            <p>Con más de <strong>10 años de experiencia</strong> en el mundo de la comunicación, la producción y la conducción de eventos. Mi trayectoria en televisión me permitió crecer profesionalmente y desarrollar una conexión auténtica con el público.</p>
+            <p>Como maestra de ceremonia, mi propósito es transmitir la esencia de cada evento de forma dinámica, con carisma, presencia, distinción y un liderazgo impecable.</p>
+            <p>Trabajar conmigo significa contar con una profesional cálida y apasionada por lograr eventos con propósito y excelencia.</p>
+        </div>
+        <div class="about-images" data-aos="fade-left">
+            <img src="" id="img-sobre-1" alt="Evento 1" class="float-img img-1 glass">
+            <img src="" id="img-sobre-2" alt="Evento 2" class="float-img img-2 glass">
+            <img src="" id="img-sobre-3" alt="Evento 3" class="float-img img-3 glass">
+        </div>
+    </section>
+
+    <!-- Carrusel de Servicios -->
+    <section class="container services-section">
+        <h2 data-aos="fade-up">Servicios exclusivos</h2>
+        <p class="subtitle" data-aos="fade-up">Haz clic en cada servicio para conocer los detalles.</p>
+        
+        <div class="swiper swiper-services" data-aos="fade-up" data-aos-delay="200">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <div class="service-card glass" onclick="openModal('Maestra de ceremonias', 'Presentación profesional, acompañamiento y conducción estratégica para tu evento. Nos adaptamos a tu visión, y contamos con un equipo selecto de profesionales capacitados para dirigir y coordinar la ceremonia si requieres más de un host.', 'Costo: $180 por 3 horas. (Horas extra y traslados fuera de la ciudad tienen costo adicional).')">
+                        <div class="icon">🎤</div>
+                        <div><h3>Maestra de ceremonias</h3><p>Conducción estratégica, presencia y excelente dominio escénico.</p></div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="service-card glass" onclick="openModal('Servicio integral / wedding planner', 'Nos encargamos de que no te preocupes por nada. Este servicio integral incluye el diseño, la decoración, el montaje completo y la coordinación milimétrica de tu evento o boda.', 'Costo personalizado según los requerimientos de tu evento.')">
+                        <div class="icon">💍</div>
+                        <div><h3>Servicio integral / wedding planner</h3><p>Decoración, montaje y coordinación total para tu evento.</p></div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="service-card glass" onclick="openModal('Invitaciones digitales', 'Sorprende a tus invitados desde el primer momento. Diseñamos invitaciones interactivas que incluyen elementos animados, botones dinámicos de confirmación, enlace directo a la ubicación GPS del evento y un elegante carrusel de fotos de los anfitriones.', 'Consultar tarifas según el diseño.')">
+                        <div class="icon">✉️</div>
+                        <div><h3>Invitaciones digitales</h3><p>Diseños interactivos con animaciones, botones y ubicación.</p></div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="service-card glass" onclick="openModal('Fotografía y video', 'Inmortaliza los mejores momentos de tu celebración. Ofrecemos cobertura completa de fotografía y video profesional durante todo el evento, capturando cada emoción, detalle y momento especial.', 'Consultar paquetes por horas de cobertura.')">
+                        <div class="icon">📸</div>
+                        <div><h3>Fotografía y video</h3><p>Cobertura audiovisual profesional para capturar cada instante.</p></div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="service-card glass" onclick="openModal('Mobiliario y menaje', 'Vestimos tu evento con distinción. Contamos con un amplio catálogo de servicio de alquiler de mobiliario y menaje premium, adaptado a la estética y necesidades específicas de tu celebración.', 'Cotización sujeta a cantidad y tipo de mobiliario.')">
+                        <div class="icon">🪑</div>
+                        <div><h3>Mobiliario y menaje</h3><p>Servicio de alquiler de mobiliario para eventos impecables.</p></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+        </div>
+    </section>
+
+    <!-- Portafolio -->
+    <section class="container" style="padding-top: 0;">
+        <h2 style="text-align: center; margin-bottom: 2rem; font-weight: 800; text-transform: uppercase;" data-aos="fade-up">Galería de eventos</h2>
+        <div class="swiper swiper-portfolio glass" data-aos="zoom-in">
+            <div class="swiper-wrapper" id="galeria-wrapper">
+                <!-- Se inyectarán los slides aquí desde Google Sheets (Hoja 1) -->
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </section>
+
+    <!-- Testimonios Dinámicos -->
+    <section class="container">
+        <h2 style="text-align: center; margin-bottom: 3rem; font-weight: 800; text-transform: uppercase;" data-aos="fade-up">Lo que dicen de nosotros</h2>
+        <div class="testimonials-grid" id="testimonials-wrapper">
+            <p style="text-align: center; width: 100%; color: #aaa;">Cargando reseñas...</p>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="container cta-section glass" id="contacto" data-aos="zoom-in" style="margin-bottom: 4rem;">
+        <h2>Demos el primer paso para tu evento</h2>
+        <p style="margin-top: 1rem; color: #ddd; font-weight: 300;">Sígueme en Instagram <strong>@mc.mariuxiarroyo</strong> o escríbeme directamente.</p>
+        
+        <div class="cta-buttons">
+            <a href="https://wa.me/593968740691" target="_blank" class="btn-neon neon-pulse">📱 Reserva por WhatsApp</a>
+            <button onclick="openSocialModal()" class="btn-gold">👀 Ver mis redes sociales</button>
+        </div>
+        
+        <p class="policy-note">* Para reservar la fecha de cualquier servicio, se requiere un anticipo del 50% del valor total.</p>
+    </section>
+
+    <!-- Modal de Servicios -->
+    <div class="modal-overlay" id="serviceModal">
+        <div class="modal-content glass">
+            <button class="close-modal" onclick="closeModal()">×</button>
+            <h3 id="modalTitle" style="color: var(--neon); margin-bottom: 1rem; font-size: 1.8rem; text-transform: uppercase;">Título</h3>
+            <p id="modalDesc" style="line-height: 1.6; font-size: 1.1rem; font-weight: 300;">Descripción del servicio.</p>
+            <p id="modalPrice" class="modal-price">Precio / Condiciones</p>
+            <div style="margin-top: 2rem; text-align: right;">
+                <button class="btn-gold" onclick="closeModal()">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Redes Sociales -->
+    <div class="modal-overlay" id="socialModal">
+        <div class="modal-content glass" style="text-align: center;">
+            <button class="close-modal" onclick="closeSocialModal()">×</button>
+            <h3 style="color: var(--gold); margin-bottom: 2rem; font-size: 1.8rem; text-transform: uppercase;">Conecta Conmigo</h3>
+            <p style="margin-bottom: 2rem; color: #ddd; font-weight: 300;">Descubre más de mi trabajo y estilo en Instagram:</p>
+            
+            <a href="https://www.instagram.com/mariuxiarroyo/" target="_blank" class="btn-neon social-link-btn">📷 @mariuxiarroyo</a>
+            <a href="https://www.instagram.com/mc.mariuxiarroyo/" target="_blank" class="btn-neon social-link-btn" style="border-color: var(--gold);">🎤 @mc.mariuxiarroyo</a>
+            
+            <div style="margin-top: 2rem;">
+                <button class="btn-gold" onclick="closeSocialModal()" style="padding: 0.5rem 1.5rem; font-size: 0.8rem;">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // AOS
+        AOS.init({ duration: 1000, once: true, offset: 100 });
+
+        // Swiper Servicios
+        const swiperServices = new Swiper('.swiper-services', {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            pagination: { el: ".swiper-pagination", clickable: true },
+            navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
+            breakpoints: { 768: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } }
+        });
+
+        // Swiper Portafolio
+        let swiperPortfolio;
+        function inicializarSwiperGaleria() {
+            swiperPortfolio = new Swiper('.swiper-portfolio', {
+                slidesPerView: 1,
+                effect: "fade",
+                autoplay: { delay: 3500, disableOnInteraction: false },
+                pagination: { el: ".swiper-pagination", clickable: true },
+            });
+        }
+
+        // Lógica Modal Servicios
+        const modal = document.getElementById('serviceModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDesc = document.getElementById('modalDesc');
+        const modalPrice = document.getElementById('modalPrice');
+
+        function openModal(title, description, priceInfo) {
+            modalTitle.textContent = title;
+            modalDesc.textContent = description;
+            modalPrice.textContent = priceInfo;
+            modal.classList.add('active');
+        }
+        function closeModal() { modal.classList.remove('active'); }
+        modal.addEventListener('click', (e) => { if(e.target === modal) closeModal(); });
+
+        // Lógica Modal Redes Sociales
+        const socialModal = document.getElementById('socialModal');
+        function openSocialModal() { socialModal.classList.add('active'); }
+        function closeSocialModal() { socialModal.classList.remove('active'); }
+        socialModal.addEventListener('click', (e) => { if(e.target === socialModal) closeSocialModal(); });
+
+        // ==========================================
+        // CARGA DINÁMICA: FOTOS (HOJA 1)
+        // ==========================================
+        async function cargarFotosDesdeSheets() {
+            const csvUrl = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRqNJ_8nnIX-EHVHxM3MzbS2PNg09hG2UOGFQujkTrHSRBEQmQtMHwNqOv23wl_LHW-BcXwndFctjfw/pub?gid=0&single=true&output=csv';
+            try {
+                const response = await fetch(csvUrl);
+                const data = await response.text();
+                const filas = data.split('\n');
+                let imagenesGaleria = [];
+                filas.forEach((fila, index) => {
+                    if(index === 0) return; 
+                    const columnas = fila.split(',');
+                    if(columnas.length >= 2) {
+                        const id = columnas[0].trim();
+                        const url = columnas[1].trim();
+                        const imgElement = document.getElementById(id);
+                        if(imgElement && url !== '') { imgElement.src = url; }
+                        if(id.startsWith('galeria-') && url !== '') { imagenesGaleria.push(url); }
+                    }
+                });
+                const wrapper = document.getElementById('galeria-wrapper');
+                wrapper.innerHTML = '';
+                imagenesGaleria.forEach(url => {
+                    const slide = document.createElement('div');
+                    slide.className = 'swiper-slide';
+                    slide.innerHTML = `<img src="${url}" alt="Evento">`;
+                    wrapper.appendChild(slide);
+                });
+                inicializarSwiperGaleria();
+            } catch (error) { console.error("Error al cargar Google Sheets Fotos:", error); }
+        }
+
+        // ==========================================
+        // CARGA DINÁMICA: COMENTARIOS (HOJA 2)
+        // ==========================================
+        async function cargarComentariosDesdeSheets() {
+            const csvComentariosUrl = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRqNJ_8nnIX-EHVHxM3MzbS2PNg09hG2UOGFQujkTrHSRBEQmQtMHwNqOv23wl_LHW-BcXwndFctjfw/pub?gid=1122218785&single=true&output=csv'; 
+            
+            try {
+                const response = await fetch(csvComentariosUrl);
+                const data = await response.text();
+                const filas = data.split('\n');
+                
+                const wrapper = document.getElementById('testimonials-wrapper');
+                wrapper.innerHTML = ''; 
+
+                filas.forEach((fila, index) => {
+                    if(index === 0) return; 
+                    
+                    const cols = fila.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/);
+                    
+                    if(cols.length >= 4) {
+                        const id = cols[0].trim();
+                        const texto = cols[1].trim().replace(/^"|"$/g, ''); 
+                        const nombre = cols[2].trim().replace(/^"|"$/g, '');
+                        const estrellasNum = parseInt(cols[3].trim()) || 5; 
+
+                        if(id.toLowerCase() === 'comentario' && texto !== '') {
+                            const starsHtml = '★'.repeat(estrellasNum) + '☆'.repeat(5 - estrellasNum);
+                            
+                            const card = document.createElement('div');
+                            card.className = 'testimonial-card glass';
+                            card.setAttribute('data-aos', 'fade-up');
+                            card.innerHTML = `
+                                <div>
+                                    <div class="stars">${starsHtml}</div>
+                                    <p>"${texto}"</p>
+                                </div>
+                                <strong style="margin-top: 1rem; display:block;">- ${nombre}</strong>
+                            `;
+                            wrapper.appendChild(card);
+                        }
+                    }
+                });
+                
+                // Mensaje por si la hoja está vacía pero cargó bien
+                if(wrapper.innerHTML === '') {
+                    wrapper.innerHTML = '<p style="text-align:center; width:100%; color:#aaa;">Aún no hay reseñas para mostrar.</p>';
+                }
+            } catch (error) {
+                console.error("Error al cargar Comentarios:", error);
+                document.getElementById('testimonials-wrapper').innerHTML = '<p style="text-align:center;">No se pudieron cargar las reseñas.</p>';
+            }
+        }
+
+        // Ejecutar funciones al cargar la página
+        cargarFotosDesdeSheets();
+        cargarComentariosDesdeSheets(); 
+
+    </script>
+</body>
+</html>
