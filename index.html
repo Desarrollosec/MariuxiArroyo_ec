@@ -61,7 +61,14 @@
         .hero-subtitle { font-size: 1.2rem; color: #ccc; margin-bottom: 2rem; max-width: 600px; font-weight: 300; }
         
         .hero-video-container { width: 100%; max-width: 800px; aspect-ratio: 16/9; margin: 1rem auto 3rem; border-radius: 40px; overflow: hidden; display: flex; position: relative; }
-        .hero-video-container iframe { width: 100%; height: 100%; border: none; }
+        
+        /* AQUÍ ESTÁ EL CAMBIO PARA EL VIDEO */
+        .hero-video-container iframe { 
+            width: 100%; 
+            height: 100%; 
+            border: none; 
+            pointer-events: none; /* Esto desactiva todos los clics y el hover para que no salgan los controles */
+        }
 
         .btn-neon { display: inline-block; padding: 1rem 2.5rem; border-radius: 50px; text-decoration: none; color: #fff; font-weight: 800; font-size: 0.9rem; border: 2px solid var(--neon); text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s ease; cursor: pointer; background: transparent; }
         .btn-neon:hover { background: var(--neon); text-shadow: 0 0 5px #fff; }
@@ -132,8 +139,8 @@
         <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="200">Relaciones públicas, producción y conducción estratégica con elegancia e impacto.</p>
         
         <div class="hero-video-container glass" data-aos="zoom-in" data-aos-delay="300">
-            <!-- Iframe de YouTube Actualizado -->
-            <iframe src="https://www.youtube.com/embed/5xf4qNASnvU?autoplay=1&mute=1&loop=1&playlist=5xf4qNASnvU&controls=0" title="Video de presentación" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            <!-- Iframe de YouTube Actualizado con modestbranding y rel=0 -->
+            <iframe src="https://www.youtube.com/embed/5xf4qNASnvU?autoplay=1&mute=1&loop=1&playlist=5xf4qNASnvU&controls=0&modestbranding=1&rel=0&disablekb=1&playsinline=1" title="Video de presentación" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
 
         <div class="cta-buttons" style="flex-direction: row; flex-wrap: wrap;" data-aos="fade-up" data-aos-delay="500">
@@ -255,7 +262,8 @@
             <h3 style="color: var(--gold); margin-bottom: 2rem; font-size: 1.8rem; text-transform: uppercase;">Conecta Conmigo</h3>
             <p style="margin-bottom: 2rem; color: #ddd; font-weight: 300;">Descubre más de mi trabajo y estilo en Instagram:</p>
             
-            <a href="https://www.instagram.com/mariuxiarroyo/" target="_blank" class="btn-neon social-link-btn">📷 @mariuxiarroyo</a>
+            <!-- AQUÍ ESTÁ EL ENLACE DE INSTAGRAM ACTUALIZADO -->
+            <a href="https://www.instagram.com/mariuxiarroyorrpp.ec?igsi=MXdwcGM1ZGFndjB2Nw%3D%3D&utm_source=qr" target="_blank" class="btn-neon social-link-btn">📷 @mariuxiarroyorrpp.ec</a>
             <a href="https://www.instagram.com/mc.mariuxiarroyo/" target="_blank" class="btn-neon social-link-btn" style="border-color: var(--gold);">🎤 @mc.mariuxiarroyo</a>
             
             <div style="margin-top: 2rem;">
