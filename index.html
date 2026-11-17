@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mariuxi Arroyo | Relacionista Pública</title>
+    <title>Mariuxi Arroyo | Maestra de Ceremonias</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -75,7 +75,7 @@
 
         .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
         .about-text h2 { font-size: 3rem; margin-bottom: 1rem; color: var(--gold); font-weight: 800; text-transform: uppercase; }
-        .about-text h3 { font-size: 1.5rem; color: var(--neon); margin-bottom: 1.5rem; font-weight: 700; }
+        .about-text h3 { font-size: 1.35rem; color: var(--neon); margin-bottom: 1.5rem; font-weight: 700; line-height: 1.4; }
         .about-text p { font-size: 1.1rem; line-height: 1.8; margin-bottom: 1rem; color: #ddd; font-weight: 300; }
         
         .about-images { position: relative; height: 500px; }
@@ -134,7 +134,7 @@
 
     <!-- Header & Hero -->
     <header>
-        <div class="logo" data-aos="fade-down">Mariuxi Arroyo | Relacionista Pública</div>
+        <div class="logo" data-aos="fade-down">Mariuxi Arroyo | Maestra de Ceremonias</div>
         <h1 data-aos="fade-up" data-aos-delay="100">Creando experiencias memorables</h1>
         <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="200">Relaciones públicas, producción y conducción estratégica con elegancia e impacto.</p>
         
@@ -153,10 +153,8 @@
     <section class="container about-grid" id="sobre-mi">
         <div class="about-text" data-aos="fade-right">
             <h2>Soy Mariuxi Arroyo</h2>
-            <h3>Magíster en comunicación estratégica</h3>
-            <p>Con más de <strong>10 años de experiencia</strong> en el mundo de la comunicación, la producción y la conducción de eventos. Mi trayectoria en televisión me permitió crecer profesionalmente y desarrollar una conexión auténtica con el público.</p>
-            <p>Como maestra de ceremonia, mi propósito es transmitir la esencia de cada evento de forma dinámica, con carisma, presencia, distinción y un liderazgo impecable.</p>
-            <p>Trabajar conmigo significa contar con una profesional cálida y apasionada por lograr eventos con propósito y excelencia.</p>
+            <h3>Comunicadora Social, Magíster en Comunicación Estratégica y profesional con más de 13 años de experiencia en comunicación y relaciones públicas.</h3>
+            <p>Me especializo en conducir eventos sociales, corporativos e institucionales, aportando elegancia, calidez, seguridad y conexión con el público.</p>
         </div>
         <div class="about-images" data-aos="fade-left">
             <img src="" id="img-sobre-1" alt="Evento 1" class="float-img img-1 glass">
@@ -173,7 +171,7 @@
         <div class="swiper swiper-services" data-aos="fade-up" data-aos-delay="200">
             <div class="swiper-wrapper">
                 <div class="swiper-slide">
-                    <div class="service-card glass" onclick="openModal('Maestra de ceremonias', 'Presentación profesional, acompañamiento y conducción estratégica para tu evento. Nos adaptamos a tu visión, y contamos con un equipo selecto de profesionales capacitados para dirigir y coordinar la ceremonia si requieres más de un host.', 'Costo: $180 por 3 horas. (Horas extra y traslados fuera de la ciudad tienen costo adicional).')">
+                    <div class="service-card glass" onclick="openModal('Maestra de ceremonias', 'Presentación profesional, acompañamiento y conducción estratégica para tu evento. Nos adaptamos a tu visión, y contamos con un equipo selecto de profesionales capacitados para dirigir y coordinar la ceremonia si requieres más de un host.', 'Costo: $200 por 3 horas. (Horas extra y traslados fuera de la ciudad tienen costo adicional).')">
                         <div class="icon">🎤</div>
                         <div><h3>Maestra de ceremonias</h3><p>Conducción estratégica, presencia y excelente dominio escénico.</p></div>
                     </div>
@@ -273,7 +271,6 @@
     </div>
 
     <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     
@@ -285,7 +282,7 @@
         const swiperServices = new Swiper('.swiper-services', {
             slidesPerView: 1,
             spaceBetween: 30,
-            pagination: { el: ".swiper-pagination", clickable: true },
+            pagination: { el: ".swiper-services .swiper-pagination", clickable: true },
             navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
             breakpoints: { 768: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } }
         });
@@ -297,7 +294,7 @@
                 slidesPerView: 1,
                 effect: "fade",
                 autoplay: { delay: 3500, disableOnInteraction: false },
-                pagination: { el: ".swiper-pagination", clickable: true },
+                pagination: { el: ".swiper-portfolio .swiper-pagination", clickable: true },
             });
         }
 
@@ -330,7 +327,7 @@
             try {
                 const response = await fetch(csvUrl);
                 const data = await response.text();
-                const filas = data.split('\n');
+                const filas = data.split(/\r?\n/);
                 let imagenesGaleria = [];
                 filas.forEach((fila, index) => {
                     if(index === 0) return; 
@@ -364,7 +361,7 @@
             try {
                 const response = await fetch(csvComentariosUrl);
                 const data = await response.text();
-                const filas = data.split('\n');
+                const filas = data.split(/\r?\n/);
                 
                 const wrapper = document.getElementById('testimonials-wrapper');
                 wrapper.innerHTML = ''; 
@@ -402,6 +399,7 @@
                 if(wrapper.innerHTML === '') {
                     wrapper.innerHTML = '<p style="text-align:center; width:100%; color:#aaa;">Aún no hay reseñas para mostrar.</p>';
                 }
+                AOS.refresh();
             } catch (error) {
                 console.error("Error al cargar Comentarios:", error);
                 document.getElementById('testimonials-wrapper').innerHTML = '<p style="text-align:center;">No se pudieron cargar las reseñas.</p>';
